@@ -471,6 +471,243 @@ body.theme-light .ideas-board { background-color: #eceef2; background-image: rad
   .print-title-page { text-align: center; padding: 160px 40px 180px; page-break-after: always; }
 }
 
+/* ==========================================================================
+   MOBILE / VERTICAL PORTRAIT MODE (Phones & Telegram Mini App)
+   ========================================================================== */
+
+@media (max-width: 820px) {
+  html, body {
+    font-size: 14px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Hub Screen */
+  .hub-topbar { padding: 14px 16px; flex-wrap: wrap; gap: 10px; }
+  .hub-main { padding: 0 16px; margin: 16px auto 40px; }
+  .hub-title { font-size: 26px; }
+  .hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .hub-card, .hub-card-new { min-height: 155px; }
+  .hub-footer { flex-direction: column; align-items: flex-start; gap: 6px; padding: 16px; }
+
+  /* Workspace Shell: Bottom Tab Bar instead of Left Rail */
+  .workspace-shell {
+    flex-direction: column;
+    height: 100dvh;
+  }
+
+  .ws-main {
+    order: 1;
+    height: calc(100dvh - 60px);
+    flex: 1;
+  }
+
+  .rail {
+    order: 2;
+    width: 100%;
+    height: 60px;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    padding: 4px 8px calc(4px + env(safe-area-inset-bottom, 0px));
+    border-right: none;
+    border-top: 1px solid var(--border-strong);
+    gap: 4px;
+  }
+
+  .rail-logo {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    flex-shrink: 0;
+  }
+
+  .rail-nav {
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 2px;
+    width: auto;
+    flex: 1;
+  }
+
+  .rail-btn {
+    padding: 3px 6px;
+    gap: 2px;
+  }
+
+  .rail-ico {
+    width: 34px;
+    height: 26px;
+  }
+
+  .rail-bottom {
+    border-top: none;
+    padding-top: 0;
+    width: auto;
+  }
+
+  /* Flyout Menu as Bottom Sheet on Mobile */
+  .flyout-menu {
+    left: 10px !important;
+    right: 10px !important;
+    bottom: 68px !important;
+    top: auto !important;
+    max-height: 65vh;
+    overflow-y: auto;
+    min-width: 0;
+  }
+
+  /* Compact 2-Row Mobile Topbar */
+  .ws-topbar {
+    height: auto;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 8px 12px 6px;
+    gap: 6px;
+    position: relative;
+  }
+
+  .ws-topbar-left {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .crumb-link, .crumb-sep { display: none; }
+  .crumb-select { max-width: 155px; font-size: 13.5px; padding: 4px 6px; }
+
+  .ws-topbar-right {
+    position: absolute;
+    top: 7px;
+    right: 10px;
+    gap: 2px;
+  }
+
+  .top-action {
+    padding: 5px 6px;
+    font-size: 12px;
+  }
+  #btn-help-open, #btn-share-export, #btn-quick-sync { display: none; }
+
+  .stage-pills {
+    flex-basis: 100%;
+    width: 100%;
+    max-width: 100%;
+    margin-left: 0;
+    padding-left: 0;
+    border-left: none;
+    padding-top: 6px;
+    border-top: 1px solid var(--border);
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .viewport {
+    padding: 14px 12px 32px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Grids & Cards */
+  .grid-2, .grid-3, .grid-4 {
+    grid-template-columns: 1fr !important;
+  }
+
+  .card, .deco-card { padding: 14px; border-radius: 12px; }
+  .page-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .page-title { font-size: 20px; }
+  .header-actions { width: 100%; }
+
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .kpi-box { min-width: 0; padding: 10px 12px; }
+  .kpi-val { font-size: 18px; }
+
+  /* Overview / Passport */
+  .ov-hero { padding: 16px; min-height: 175px; }
+  .ov-title-input { font-size: 24px; }
+  .ov-stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding: 14px 2px;
+  }
+  .ov-modules-layout { grid-template-columns: 1fr; }
+  .ov-mod-grid { grid-template-columns: 1fr; }
+
+  /* Ideas Board */
+  .ideas-board {
+    padding: 12px;
+    min-height: 420px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+  .idea-col {
+    width: 82vw;
+    scroll-snap-align: start;
+  }
+
+  /* Screenplay */
+  .script-bar { padding: 8px 10px; gap: 8px; }
+  .script-type-strip { width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 2px; }
+  .script-tool-btn { min-width: 52px; padding: 4px 7px; }
+  .script-shell { grid-template-columns: 1fr; gap: 12px; }
+  .scene-nav-panel { position: static; max-height: 180px; border: 1px solid var(--border); border-radius: 10px; padding: 8px; background: var(--bg-surface); }
+  .script-page { padding: 18px 10px 70px; border-radius: 10px; }
+  .script-block-gutter { width: 22px; font-size: 10px; }
+  .script-input { font-size: 14px; }
+  .script-block-row[data-type="character"] { padding-left: 18%; }
+  .script-block-row[data-type="parenthetical"] { padding-left: 12%; padding-right: 6%; }
+  .script-block-row[data-type="dialogue"] { padding-left: 8%; padding-right: 6%; }
+  .block-del-btn { opacity: 0.7; }
+  .script-pager { bottom: 70px; right: 12px; }
+
+  /* Storyboard & Shots */
+  .storyboard-grid { grid-template-columns: 1fr; }
+  .shot-hybrid-row { grid-template-columns: 1fr; }
+
+  /* Blocking Portrait */
+  .blocking-shell {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+  .bl-scene-list {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 8px;
+  }
+  .bl-scene-pill { width: auto; flex-shrink: 0; margin-bottom: 0; }
+  .bl-stage-wrap { min-height: 390px; }
+  .blocking-svg { height: 390px; touch-action: none; }
+  .bl-timeline-pill {
+    width: calc(100% - 62px);
+    left: 54px;
+    transform: none;
+    bottom: 8px;
+    padding: 5px 10px;
+    gap: 6px;
+  }
+  .bl-scale-hint { display: none; }
+
+  /* Call Sheet */
+  .cs-grid-row { grid-template-columns: 1fr !important; }
+  .cs-cell { border-right: none; border-bottom: 1px solid var(--border); }
+
+  /* Kanban & Calendar */
+  .kanban-grid {
+    grid-template-columns: repeat(4, 82vw);
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+  .kanban-col { scroll-snap-align: start; min-height: 280px; }
+  .cal-day { min-height: 58px; padding: 4px; font-size: 11px; }
+
+  /* Modal full width on phone */
+  .modal-backdrop { padding: 10px; }
+  .modal-box { max-height: 92dvh; }
+}
+
 </style>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
@@ -1147,6 +1384,9 @@ body.theme-light .ideas-board { background-color: #eceef2; background-image: rad
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state));
       } catch (e) {}
+      if (!skipFileSync && window.Studfilm && typeof window.Studfilm.saveToTelegramCloud === 'function') {
+        window.Studfilm.saveToTelegramCloud(this.state);
+      }
       if (!skipFileSync && this.fileHandle && proj) {
         this.writeToLinkedFile(proj);
       }
@@ -3879,9 +4119,14 @@ body.theme-light .ideas-board { background-color: #eceef2; background-image: rad
     }
 
     let dragItem = null, offset = { x: 0, y: 0 }, freeStroke = null;
-    const getPt = (e) => { const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; return pt.matrixTransform(svg.getScreenCTM().inverse()); };
+    const getPt = (e) => {
+      const pt = svg.createSVGPoint();
+      pt.x = e.clientX;
+      pt.y = e.clientY;
+      return pt.matrixTransform(svg.getScreenCTM().inverse());
+    };
 
-    svg.addEventListener('mousedown', (e) => {
+    svg.addEventListener('pointerdown', (e) => {
       const p = getPt(e);
       if (activeTool === 'pen') {
         freeStroke = [{ x: Math.round(p.x), y: Math.round(p.y) }];
@@ -3919,16 +4164,17 @@ body.theme-light .ideas-board { background-color: #eceef2; background-image: rad
       } else if (selectedItemId !== null) { selectedItemId = null; render(container); }
     });
 
-    svg.addEventListener('mousemove', (e) => {
+    svg.addEventListener('pointermove', (e) => {
       const p = getPt(e);
-      if (freeStroke) { freeStroke.push({ x: Math.round(p.x), y: Math.round(p.y) }); redraw(); return; }
+      if (freeStroke) { e.preventDefault(); freeStroke.push({ x: Math.round(p.x), y: Math.round(p.y) }); redraw(); return; }
       if (!dragItem) return;
+      e.preventDefault();
       dragItem.x = Math.round(Math.max(15, Math.min(745, p.x - offset.x)));
       dragItem.y = Math.round(Math.max(15, Math.min(505, p.y - offset.y)));
       redraw();
     });
 
-    window.addEventListener('mouseup', () => {
+    window.addEventListener('pointerup', () => {
       if (freeStroke) { freeStroke = null; Store.save(); }
       if (dragItem) { dragItem = null; Store.save(); render(container); }
     });
@@ -5871,11 +6117,83 @@ body.theme-light .ideas-board { background-color: #eceef2; background-image: rad
 </script>
   <script>
 /* ==========================================================================
-   STUDFILM — Telegram Mini App (WebApp) Integration
-   Auto-expands inside Telegram, syncs BackButton & sends data back to Bot
+   STUDFILM — Telegram Mini App SDK + Chunked Telegram CloudStorage Auto-Sync
+   Syncs projects automatically between Phone & Desktop inside Telegram!
    ========================================================================== */
 
 (function () {
+  const CHUNK_SIZE = 3400; // Telegram CloudStorage max value size is 4096 bytes
+  const PREFIX = 'sf_c_';
+  const META_KEY = 'sf_meta';
+  let cloudSaveTimer = null;
+
+  function getCloud() {
+    const tg = window.Telegram && window.Telegram.WebApp;
+    const supported = tg && tg.isVersionAtLeast && tg.isVersionAtLeast('6.9');
+    return (supported && tg.CloudStorage && typeof tg.CloudStorage.setItem === 'function') ? tg.CloudStorage : null;
+  }
+
+  // Strip heavy base64 images from CloudStorage copy so text/scenes/blocking/callsheet always fit fast!
+  function buildCloudLightweightState(state) {
+    const clone = JSON.parse(JSON.stringify(state));
+    (clone.projects || []).forEach(p => {
+      if (p.coverImage && p.coverImage.length > 2000) p.coverImage = '';
+      if (p.printLogo && p.printLogo.length > 2000) p.printLogo = '';
+      (p.shots || []).forEach(s => { if (s.image && s.image.length > 2000) s.image = ''; });
+      (p.ideaNotes || []).forEach(n => { if (n.image && n.image.length > 2000) n.image = ''; });
+      (p.moodboards || []).forEach(m => { (m.items || []).forEach(it => { if (it.image && it.image.length > 2000) it.image = ''; }); });
+      (p.locations || []).forEach(l => { l.photos = []; });
+      if (p.treatment && p.treatment.files) p.treatment.files = [];
+    });
+    return JSON.stringify(clone);
+  }
+
+  function saveToTelegramCloud(state) {
+    const cloud = getCloud();
+    if (!cloud || !state) return;
+    if (cloudSaveTimer) clearTimeout(cloudSaveTimer);
+    cloudSaveTimer = setTimeout(() => {
+      try {
+        const json = buildCloudLightweightState(state);
+        const totalChunks = Math.ceil(json.length / CHUNK_SIZE);
+        if (totalChunks > 80) return; // safety cap
+        cloud.setItem(META_KEY, JSON.stringify({ chunks: totalChunks, ts: Date.now() }));
+        for (let i = 0; i < totalChunks; i++) {
+          cloud.setItem(PREFIX + i, json.slice(i * CHUNK_SIZE, (i + 1) * CHUNK_SIZE));
+        }
+      } catch (e) {}
+    }, 900);
+  }
+
+  function loadFromTelegramCloud(onLoaded) {
+    const cloud = getCloud();
+    if (!cloud) return;
+    try {
+      cloud.getItem(META_KEY, (err, metaStr) => {
+        if (err || !metaStr) return;
+        let meta;
+        try { meta = JSON.parse(metaStr); } catch (e) { return; }
+        if (!meta || !meta.chunks) return;
+        const keys = [];
+        for (let i = 0; i < meta.chunks; i++) keys.push(PREFIX + i);
+        cloud.getItems(keys, (err2, items) => {
+          if (err2 || !items) return;
+          let full = '';
+          for (let i = 0; i < meta.chunks; i++) {
+            if (typeof items[PREFIX + i] !== 'string') return;
+            full += items[PREFIX + i];
+          }
+          try {
+            const cloudState = JSON.parse(full);
+            if (cloudState && Array.isArray(cloudState.projects) && cloudState.projects.length > 0) {
+              onLoaded(cloudState, meta.ts || 0);
+            }
+          } catch (e) {}
+        });
+      });
+    } catch (e) {}
+  }
+
   function initTelegramWebApp() {
     const tg = window.Telegram && window.Telegram.WebApp;
     if (!tg || !tg.initDataUnsafe) return;
@@ -5886,7 +6204,6 @@ body.theme-light .ideas-board { background-color: #eceef2; background-image: rad
       if (tg.setHeaderColor) tg.setHeaderColor('#141519');
       if (tg.setBackgroundColor) tg.setBackgroundColor('#111215');
 
-      // Show Telegram BackButton when inside workspace
       if (tg.BackButton) {
         tg.BackButton.onClick(() => {
           if (window.Studfilm && typeof window.Studfilm.openHub === 'function') {
@@ -5895,31 +6212,36 @@ body.theme-light .ideas-board { background-color: #eceef2; background-image: rad
         });
       }
 
-      // Greet user from Telegram profile if available
       const user = tg.initDataUnsafe.user;
       if (user && user.first_name) {
         window.Studfilm.telegramUser = user;
       }
 
-      // Helper to send Call Sheet or quick sync payload back to the Telegram Bot
+      window.Studfilm.saveToTelegramCloud = saveToTelegramCloud;
       window.Studfilm.sendToTelegramBot = function (payload) {
-        if (!tg.sendData) {
-          window.Studfilm.toast('Відкрийте Studfilm через кнопку в Telegram-боті');
-          return false;
-        }
-        try {
-          tg.sendData(JSON.stringify(payload));
-          return true;
-        } catch (e) {
-          window.Studfilm.toast('Помилка відправки в Telegram');
-          return false;
-        }
+        if (!tg.sendData) return false;
+        try { tg.sendData(JSON.stringify(payload)); return true; } catch (e) { return false; }
       };
 
+      // Pull latest cloud state if newer than local device storage
+      loadFromTelegramCloud((cloudState, cloudTs) => {
+        const Store = window.Studfilm && window.Studfilm.Store;
+        if (!Store || !Store.state) return;
+        const localProj = Store.getProject();
+        const localTs = (localProj && localProj.updatedAt) || 0;
+        if (cloudTs > localTs + 1500) {
+          Store.state = cloudState;
+          Store.applyLook();
+          Store.save(true);
+          if (window.Studfilm.navigate && Store.currentView) {
+            window.Studfilm.navigate(Store.currentView);
+          }
+          window.Studfilm.toast('☁ Синхронізовано з хмарою Telegram');
+        }
+      });
+
       document.body.classList.add('in-telegram-webapp');
-    } catch (e) {
-      console.warn('Telegram WebApp init skipped:', e);
-    }
+    } catch (e) {}
   }
 
   document.addEventListener('DOMContentLoaded', initTelegramWebApp);
